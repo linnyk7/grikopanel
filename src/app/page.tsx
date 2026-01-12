@@ -63,7 +63,7 @@ export default function Home() {
 
   return (
     <>
-      <main className="flex min-h-dvh flex-col items-center p-4 sm:p-8 bg-background text-foreground font-body">
+      <main className="flex min-h-dvh flex-col items-center p-4 sm:p-8 bg-background text-foreground">
         <div className="w-full max-w-md mx-auto">
           <Logo />
           <div className="text-center px-4">
