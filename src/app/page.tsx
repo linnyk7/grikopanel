@@ -1,34 +1,21 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useState } from 'react';
 import {
   Target,
   Waves,
   Radius,
   Touchpad,
-  Zap,
 } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { FeatureCard } from '@/components/feature-card';
 import { useToast } from '@/hooks/use-toast';
-import { optimizePerformance } from '@/ai/flows/optimize-performance-with-ai';
-import type { OptimizePerformanceOutput } from '@/ai/flows/optimize-performance-with-ai';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
 
 type Feature =
   | 'headPrecision'
   | 'removeShake'
   | 'headLimitControl'
-  | 'repairTouch'
-  | 'boostPerformance';
+  | 'repairTouch';
 
 const featuresConfig = {
   headPrecision: {
@@ -51,11 +38,6 @@ const featuresConfig = {
     title: 'Reparar Touch',
     description: 'Smoother controls.',
   },
-  boostPerformance: {
-    icon: <Zap className="w-6 h-6" />,
-    title: 'Boost Performance',
-    description: 'Optimize for higher framerates.',
-  },
 };
 
 export default function Home() {
@@ -64,11 +46,7 @@ export default function Home() {
     removeShake: true,
     headLimitControl: false,
     repairTouch: false,
-    boostPerformance: false,
   });
-
-  const [isBoosting, startTransition] = useTransition();
-  const [boostResult, setBoostResult] = useState<OptimizePerformanceOutput | null>(null);
 
   const { toast } = useToast();
 
@@ -80,27 +58,6 @@ export default function Home() {
         title: 'Sucesso!',
         description: 'Função ativada com sucesso.',
       });
-
-      if (feature === 'boostPerformance') {
-        startTransition(async () => {
-          try {
-            const result = await optimizePerformance({
-              currentRunningApps:
-                'Discord, Google Chrome, Spotify, Steam Client, OBS Studio',
-            });
-            setBoostResult(result);
-          } catch (error) {
-            console.error('Performance optimization failed:', error);
-            toast({
-              variant: 'destructive',
-              title: 'Erro',
-              description: 'Não foi possível otimizar a performance.',
-            });
-            // Revert toggle on error
-            setActiveFeatures((prev) => ({ ...prev, boostPerformance: false }));
-          }
-        });
-      }
     }
   };
 
@@ -126,34 +83,11 @@ export default function Home() {
                 description={featuresConfig[featureKey].description}
                 isActive={activeFeatures[featureKey]}
                 onToggle={(isActive) => handleToggle(featureKey, isActive)}
-                isLoading={featureKey === 'boostPerformance' && isBoosting}
               />
             ))}
           </div>
         </div>
       </main>
-
-      <AlertDialog open={!!boostResult} onOpenChange={(open) => !open && setBoostResult(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle className="flex items-center gap-2">
-              <Zap className="text-primary" /> Performance Otimizada!
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              A análise foi concluída. Aqui estão as sugestões para melhorar seu FPS.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <div className="my-4 text-sm">
-            <p className="font-semibold text-foreground">Aplicativos sugeridos para fechar:</p>
-            <p className="text-muted-foreground">{boostResult?.suggestedAppsToClose}</p>
-            <p className="font-semibold text-foreground mt-4">Ganho de performance estimado:</p>
-            <p className="text-muted-foreground">{boostResult?.estimatedPerformanceBoost}</p>
-          </div>
-          <AlertDialogFooter>
-            <AlertDialogAction onClick={() => setBoostResult(null)}>Entendido</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </>
   );
 }
