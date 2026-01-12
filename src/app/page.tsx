@@ -110,7 +110,7 @@ export default function Home() {
         <div className="w-full max-w-md mx-auto">
           <Logo />
           <div className="text-center px-4">
-            <h1 className="text-3xl lg:text-4xl font-bold text-foreground font-headline">
+            <h1 className="text-3xl lg:text-4xl font-bold text-foreground font-headline [text-shadow:0_0_15px_hsl(var(--primary))]">
               Griko Panel
             </h1>
             <p className="mt-2 text-muted-foreground max-w-sm mx-auto">
