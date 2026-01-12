@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Griko Sensi',
+  title: 'Griko Panel',
   description: 'Otimize sua sensibilidade e mira para jogos mobile FPS.',
 };
 

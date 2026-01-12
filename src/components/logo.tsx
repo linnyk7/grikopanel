@@ -5,7 +5,7 @@ export function Logo() {
         <span className="text-xl font-bold tracking-widest text-center text-foreground font-headline">
           GRIKO
           <br />
-          SENSI
+          PANEL
         </span>
       </div>
     </div>

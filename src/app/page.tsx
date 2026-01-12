@@ -111,7 +111,7 @@ export default function Home() {
           <Logo />
           <div className="text-center px-4">
             <h1 className="text-3xl lg:text-4xl font-bold text-foreground font-headline">
-              Griko Sensi Panel
+              Griko Panel
             </h1>
             <p className="mt-2 text-muted-foreground max-w-sm mx-auto">
               Este painel foi desenvolvido para deixar sua sensibilidade mais estável, mira mais precisa e movimentos mais consistentes.
